@@ -28,20 +28,20 @@ export const projects: Project[] = [
     },
     url: profile.portfolioUrl,
     summary: {
-      ja: "業務外で続けている個人開発 22 作品（うち公開中 20）を一覧にしたポートフォリオ。作品ごとに Lighthouse・テストカバレッジ・依存パッケージの脆弱性・シークレット検出の計測値を載せ、ヘッダーで自動集計しています。各アプリの設計・技術選定・更新内容は開発ブログに書いています。",
-      en: "A portfolio of the 22 side projects I keep running outside client work (20 of them live). Each entry carries its measured Lighthouse scores, test coverage, dependency vulnerabilities and secret-scan results, and the header totals them automatically. A development blog covers the design, technology choices and updates behind each app.",
+      ja: "業務外で続けている個人開発 20 作品（うち公開中 19）を一覧にしたポートフォリオ。作品ごとに Lighthouse・テストカバレッジ・依存パッケージの脆弱性・シークレット検出の計測値を載せ、ヘッダーで自動集計しています。各アプリの設計・技術選定・更新内容は開発ブログに書いています。",
+      en: "A portfolio of the 20 side projects I keep running outside client work (19 of them live). Each entry carries its measured Lighthouse scores, test coverage, dependency vulnerabilities and secret-scan results, and the header totals them automatically. A development blog covers the design, technology choices and updates behind each app.",
     },
     highlights: {
       ja: [
-        "テスト総数 17,914 件。Lighthouse Performance は計測した 19 作品の平均 96.5（19 作品すべてが 90 点以上）",
-        "作品ごとに構成を選び分けている: Next.js App Router・SvelteKit・TanStack Start・Vite のほか、Electron と SwiftUI のデスクトップアプリも",
-        "学習アプリ: AI Primer（24 トラック 142 レッスン）、CSS Atelier（87 トラック 248 レッスン）、GLSL Atelier（49 トラック 168 レッスン）、Snippet Sprint（32 言語 621 問）",
+        "テスト総数 19,626 件。Lighthouse Performance は計測した 18 作品の平均 96.5（18 作品すべてが 90 点以上）",
+        "作品ごとに構成を選び分けている: Next.js App Router・SvelteKit・TanStack Start・Vite のほか、SwiftUI の macOS アプリも",
+        "学習アプリ: AI Primer（24 トラック 147 レッスン）、CSS Atelier（100 トラック 287 レッスン）、GLSL Atelier（54 トラック 188 レッスン）、Snippet Sprint（32 言語 665 問）",
         "Three.js を使う作品は動的 import で初期バンドルから外し、常時 3D 描画でもモバイルの Lighthouse を落とさない",
       ],
       en: [
-        "17,914 tests in total; the 19 apps measured on Lighthouse average 96.5 for Performance, all 19 of them at 90 or above",
-        "The stack is chosen per app — Next.js App Router, SvelteKit, TanStack Start and Vite on the web, plus desktop apps in Electron and SwiftUI",
-        "Learning apps: AI Primer (24 tracks, 142 lessons), CSS Atelier (87 tracks, 248 lessons), GLSL Atelier (49 tracks, 168 lessons) and Snippet Sprint (621 problems across 32 languages)",
+        "19,626 tests in total; the 18 apps measured on Lighthouse average 96.5 for Performance, all 18 of them at 90 or above",
+        "The stack is chosen per app — Next.js App Router, SvelteKit, TanStack Start and Vite on the web, plus a macOS app in SwiftUI",
+        "Learning apps: AI Primer (24 tracks, 147 lessons), CSS Atelier (100 tracks, 287 lessons), GLSL Atelier (54 tracks, 188 lessons) and Snippet Sprint (665 problems across 32 languages)",
         "Apps built on Three.js load it through dynamic imports, keeping mobile Lighthouse scores up even with continuous 3D rendering",
       ],
     },

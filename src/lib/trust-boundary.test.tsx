@@ -4,13 +4,13 @@
 // must never emit untrusted HTML. React escapes everything it renders except
 // dangerouslySetInnerHTML, so that prop is allowed only in the files listed in
 // ALLOWED, and each of those sinks is fed hostile input below.
-// The scan reads the TypeScript AST: a mention in a comment or in JSX text does
-// not count. A dependency that renders raw HTML internally is outside the scan;
+// The scan reads the syntax tree (Oxc, through Vite's parseAst): a mention in a
+// comment or in JSX text does not count. A dependency that renders raw HTML internally is outside the scan;
 // review one before adding it.
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import ts from "typescript";
+import { parseAst } from "vite";
 import { describe, expect, it } from "vitest";
 import { JsonLd } from "@/components/json-ld";
 
@@ -22,15 +22,17 @@ const ALLOWED: Record<string, string> = {
     "JSON-LD helper: JSON.stringify output with every < escaped",
 };
 
-const SCRIPT_KINDS: Record<string, ts.ScriptKind> = {
-  ".ts": ts.ScriptKind.TS,
-  ".mts": ts.ScriptKind.TS,
-  ".cts": ts.ScriptKind.TS,
-  ".tsx": ts.ScriptKind.TSX,
-  ".js": ts.ScriptKind.JS,
-  ".mjs": ts.ScriptKind.JS,
-  ".cjs": ts.ScriptKind.JS,
-  ".jsx": ts.ScriptKind.JSX,
+type Lang = "ts" | "tsx" | "js" | "jsx";
+
+const SCRIPT_KINDS: Record<string, Lang> = {
+  ".ts": "ts",
+  ".mts": "ts",
+  ".cts": "ts",
+  ".tsx": "tsx",
+  ".js": "js",
+  ".mjs": "js",
+  ".cjs": "js",
+  ".jsx": "jsx",
 };
 
 /** App source under src/. Tests are skipped: they never reach the server-rendered HTML. */
@@ -51,18 +53,30 @@ function appSourceFiles(dir: string): string[] {
  * count.
  */
 function codeNames(code: string, ext: string, name: string): boolean {
-  const source = ts.createSourceFile(
-    `x${ext}`,
-    code,
-    ts.ScriptTarget.Latest,
-    false,
-    SCRIPT_KINDS[ext],
-  );
-  const visit = (node: ts.Node): boolean =>
-    ((ts.isIdentifier(node) || ts.isStringLiteralLike(node)) &&
-      node.text === name) ||
-    ts.forEachChild(node, visit) === true;
-  return visit(source);
+  const program = parseAst(code, { lang: SCRIPT_KINDS[ext] });
+  const visit = (node: unknown): boolean => {
+    if (Array.isArray(node)) return node.some(visit);
+    if (node === null || typeof node !== "object") return false;
+    const n = node as {
+      type?: unknown;
+      name?: unknown;
+      value?: unknown;
+      expressions?: unknown[];
+      quasis?: { value: { cooked: unknown } }[];
+    };
+    if (
+      ((n.type === "Identifier" || n.type === "JSXIdentifier") &&
+        n.name === name) ||
+      (n.type === "Literal" && n.value === name) ||
+      (n.type === "TemplateLiteral" &&
+        n.expressions?.length === 0 &&
+        n.quasis?.[0]?.value.cooked === name)
+    ) {
+      return true;
+    }
+    return Object.values(node).some(visit);
+  };
+  return visit(program);
 }
 
 describe("dangerouslySetInnerHTML", () => {
@@ -120,6 +134,9 @@ describe("dangerouslySetInnerHTML", () => {
         ".ts",
         prop,
       ),
+    ).toBe(true);
+    expect(
+      codeNames("const key = `dangerouslySetInnerHTML`;", ".ts", prop),
     ).toBe(true);
     expect(
       codeNames(
