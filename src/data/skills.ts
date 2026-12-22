@@ -2,7 +2,8 @@ import type { Localized } from "@/i18n/config";
 
 export type SkillCategory = {
   title: Localized<string>;
-  skills: string[];
+  /** A plain string is a name written the same in both languages. */
+  skills: (string | Localized<string>)[];
 };
 
 export const skillCategories: SkillCategory[] = [
@@ -94,12 +95,15 @@ export const skillCategories: SkillCategory[] = [
       en: "Practices",
     },
     skills: [
-      "アジャイル",
-      "スクラム",
+      { ja: "アジャイル", en: "Agile" },
+      { ja: "スクラム", en: "Scrum" },
       "CI/CD",
       "Lighthouse",
       "Web Vitals",
-      "アクセシビリティ（WCAG / HIG）",
+      {
+        ja: "アクセシビリティ（WCAG / HIG）",
+        en: "Accessibility (WCAG / HIG)",
+      },
     ],
   },
 ];

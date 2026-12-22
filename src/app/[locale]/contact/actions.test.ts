@@ -151,6 +151,24 @@ describe("submitContactForm", () => {
     expect(res.values.name).toBe(valid.name);
   });
 
+  it("one visitor hammering the form does not block the others", async () => {
+    const submit = await loadAction();
+    headerStore.set("cf-connecting-ip", "203.0.113.50");
+    for (let i = 0; i < 30; i++) await submit(valid);
+    headerStore.set("cf-connecting-ip", "203.0.113.51");
+    expect((await submit(valid)).status).toBe("success");
+  });
+
+  it("caps the total across visitors", async () => {
+    const submit = await loadAction();
+    for (let i = 0; i < 20; i++) {
+      headerStore.set("cf-connecting-ip", `203.0.113.${i}`);
+      expect((await submit(valid)).status).toBe("success");
+    }
+    headerStore.set("cf-connecting-ip", "203.0.113.99");
+    expect((await submit(valid)).formError).toBe("rate");
+  });
+
   it("lets a visitor submit again once the rate-limit window has passed", async () => {
     vi.useFakeTimers();
     try {

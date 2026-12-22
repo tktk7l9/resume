@@ -6,8 +6,7 @@ import { differenceInMonths, parse } from "date-fns";
  * - frontend / remote: the digital coupon app project (2021-03). This is the project,
  *   midway through employment at Topgate (2019-11 to 2021-06), where I became the lead
  *   frontend engineer and went fully remote. Starting from joining CAPS (2021-07) would
- *   drop half a year. The "5 年半" (5.5 years) on the skill sheet and GitHub profile uses
- *   this start date too.
+ *   drop half a year. The figure on the skill sheet and GitHub profile uses this start date too.
  */
 export const careerStarts = {
   engineer: "2018-04",

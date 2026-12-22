@@ -80,8 +80,9 @@ function clientIp(h: Headers): string {
 
 async function isRateLimited(): Promise<boolean> {
   const ip = clientIp(await headers());
-  if (!takeRateSlot("contact:global", RATE_LIMIT.global)) return true;
-  return !takeRateSlot(`contact:ip:${ip}`, RATE_LIMIT.perIp);
+  // Per IP first: a blocked visitor's retries must not use up everyone's shared slots.
+  if (!takeRateSlot(`contact:ip:${ip}`, RATE_LIMIT.perIp)) return true;
+  return !takeRateSlot("contact:global", RATE_LIMIT.global);
 }
 
 export async function submitContactForm(

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { HtmlLang } from "@/components/html-lang";
 import { JsonLd } from "@/components/json-ld";
 import { Sidebar } from "@/components/sidebar";
 import { profile } from "@/data/profile";
@@ -42,6 +43,7 @@ export async function generateMetadata({
       languages: {
         ja: "/ja",
         en: "/en",
+        "x-default": "/ja",
       },
     },
     openGraph: {
@@ -102,6 +104,7 @@ export default async function LocaleLayout({
 
   return (
     <div lang={locale} className="flex flex-1 flex-col">
+      <HtmlLang locale={locale} />
       <JsonLd data={jsonLd} />
       <a
         href="#main"
