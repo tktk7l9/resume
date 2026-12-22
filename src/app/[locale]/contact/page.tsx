@@ -33,6 +33,7 @@ export async function generateMetadata({
       languages: {
         ja: "/ja/contact",
         en: "/en/contact",
+        "x-default": "/ja/contact",
       },
     },
     openGraph: {

@@ -82,7 +82,7 @@ describe("locale layout metadata", () => {
     expect(meta.title).toBe(ja.meta.title);
     expect(meta.alternates).toEqual({
       canonical: "/ja",
-      languages: { ja: "/ja", en: "/en" },
+      languages: { ja: "/ja", en: "/en", "x-default": "/ja" },
     });
     expect(meta.openGraph).toMatchObject({
       locale: "ja_JP",

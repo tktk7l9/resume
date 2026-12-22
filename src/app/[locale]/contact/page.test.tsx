@@ -62,7 +62,11 @@ describe("contact page metadata", () => {
     expect(meta.title).toBe(en.contact.metaTitle);
     expect(meta.alternates).toEqual({
       canonical: "/en/contact",
-      languages: { ja: "/ja/contact", en: "/en/contact" },
+      languages: {
+        ja: "/ja/contact",
+        en: "/en/contact",
+        "x-default": "/ja/contact",
+      },
     });
     expect(meta.openGraph).toMatchObject({
       locale: "en_US",

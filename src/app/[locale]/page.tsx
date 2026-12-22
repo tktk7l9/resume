@@ -82,7 +82,9 @@ export default async function ResumePage({
             <ResumeSkillCard
               key={category.title[locale]}
               title={category.title[locale]}
-              skills={category.skills}
+              skills={category.skills.map((skill) =>
+                typeof skill === "string" ? skill : skill[locale],
+              )}
             />
           ))}
         </div>

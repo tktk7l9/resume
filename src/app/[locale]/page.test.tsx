@@ -59,6 +59,8 @@ describe("résumé page", () => {
       .getAllByRole("heading", { level: 3 })
       .map((h) => h.textContent);
     expect(skillTitles).toEqual(skillCategories.map((c) => c.title.en));
+    expect(within(skills).getByText("Agile")).toBeInTheDocument();
+    expect(skills.textContent).not.toMatch(/[ぁ-んァ-ヶ一-龠]/);
   });
 
   it("renders the experience in the page language", async () => {

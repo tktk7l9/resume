@@ -18,8 +18,8 @@ export type Project = {
 
 // Figures come from public sources only: the portal's header totals, each
 // public repository's README / content on origin/main, and the live sites.
-// Last checked 2026-10-13 (each repository's origin/main and the live sitemaps on that day); the
-// portal's header totals were rechecked on 2026-10-14.
+// Last checked 2026-12-22 (each repository's origin/main, the live sitemaps and the portal's
+// header totals on that day).
 export const projects: Project[] = [
   {
     title: {
@@ -68,8 +68,8 @@ export const projects: Project[] = [
     },
     url: "https://somewhere-now.saitotakuya0719.workers.dev/",
     summary: {
-      ja: "118 の国と地域、5,711 地点の YouTube ライブカメラを、地図と地球儀から選んでアプリ内で見られる Web アプリ（日本語 / English）。昼夜の境界、現地時刻と天気、最大 4 画面の同時表示に対応しています。",
-      en: "A web app for browsing 5,711 YouTube live cameras across 118 countries and regions from a map or a globe, and watching them in place (Japanese / English). It draws the current day–night line and shows local time and weather, with up to four streams side by side.",
+      ja: "93 の国と地域、3,602 地点の YouTube ライブカメラを、地図と地球儀から選んでアプリ内で見られる Web アプリ（日本語 / English）。昼夜の境界、現地時刻と天気、最大 4 画面の同時表示に対応しています。",
+      en: "A web app for browsing 3,602 YouTube live cameras across 93 countries and regions from a map or a globe, and watching them in place (Japanese / English). It draws the current day–night line and shows local time and weather, with up to four streams side by side.",
     },
     highlights: {
       ja: [
@@ -90,16 +90,16 @@ export const projects: Project[] = [
     },
     url: "https://serviceanatomy.com/",
     summary: {
-      ja: "人気サービスを、サービス解説・UX 分析・技術構成の推定・ビジネスモデルの 4 面から公開情報をもとに読み解く日英バイリンガルの分析マガジン。記事 121 本と、2 サービスを突き合わせる比較解剖 36 本を掲載しています。",
-      en: "A bilingual (Japanese / English) magazine that analyses popular services from public information on four fronts: what the service does, its UX, its likely technology stack and its business model. It carries 121 articles plus 36 head-to-head comparisons.",
+      ja: "人気サービスを、サービス解説・UX 分析・技術構成の推定・ビジネスモデルの 4 面から公開情報をもとに読み解く日英バイリンガルの分析マガジン。記事 137 本と、2 サービスを突き合わせる比較解剖 50 本を掲載しています。",
+      en: "A bilingual (Japanese / English) magazine that analyses popular services from public information on four fronts: what the service does, its UX, its likely technology stack and its business model. It carries 137 articles plus 50 head-to-head comparisons.",
     },
     highlights: {
       ja: [
-        "Next.js 16 の全ルートをビルド時に静的生成し、Cloudflare Workers から配信（sitemap 2,716 URL）",
+        "Next.js 16 の全ルートをビルド時に静的生成し、Cloudflare Workers から配信（sitemap 3,166 URL）",
         "日英の項目一致や、確度「確認済み」の技術に一次情報 URL を必須とするなど、全記事の整合性をテストで CI 強制",
       ],
       en: [
-        "Every Next.js 16 route is generated statically at build time and served from Cloudflare Workers (2,716 URLs in the sitemap)",
+        "Every Next.js 16 route is generated statically at build time and served from Cloudflare Workers (3,166 URLs in the sitemap)",
         "Tests enforced in CI keep every article consistent — matching language-neutral fields across Japanese and English, and a primary-source URL for every technology marked as confirmed",
       ],
     },
@@ -112,8 +112,8 @@ export const projects: Project[] = [
     },
     url: "https://chronoscroll.saitotakuya0719.workers.dev/",
     summary: {
-      ja: "1829 年から現在までの国内外の出来事 27,440 件を、ズームで詳しさが変わる縦スクロール年表で読める Web アプリ。Wikipedia の年ページをビルド時のデータパイプラインで解析し、注目度をスコアリングしています。テーマ別の特集 64 本（1,927 件）を読み物として通読することもできます。",
-      en: "A vertical, zoomable timeline of 27,440 events in Japan and worldwide from 1829 to today — the closer you zoom, the more detail appears. A build-time data pipeline parses Wikipedia's year pages and scores each event for prominence. Sixty-four themed collections (1,927 events) can also be read end to end.",
+      ja: "1829 年から現在までの国内外の出来事 27,442 件を、ズームで詳しさが変わる縦スクロール年表で読める Web アプリ。Wikipedia の年ページをビルド時のデータパイプラインで解析し、注目度をスコアリングしています。テーマ別の特集 67 本（2,024 件）を読み物として通読することもできます。",
+      en: "A vertical, zoomable timeline of 27,442 events in Japan and worldwide from 1829 to today — the closer you zoom, the more detail appears. A build-time data pipeline parses Wikipedia's year pages and scores each event for prominence. Sixty-seven themed collections (2,024 events) can also be read end to end.",
     },
     highlights: {
       ja: [
@@ -125,6 +125,6 @@ export const projects: Project[] = [
         "Per-event static HTML pages live in R2 and are served by a Worker, separately from the static assets",
       ],
     },
-    tags: ["SvelteKit", "Svelte 5", "Cloudflare Workers", "R2", "MiniSearch"],
+    tags: ["SvelteKit", "Svelte 5", "Cloudflare Workers", "R2", "BM25"],
   },
 ];
