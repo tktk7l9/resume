@@ -33,15 +33,15 @@ export const projects: Project[] = [
     },
     highlights: {
       ja: [
-        "テスト総数 20,010 件。Lighthouse Performance は計測した 18 作品の平均 96.5（18 作品すべてが 90 点以上）",
+        "テスト総数 20,498 件。Lighthouse Performance は計測した 18 作品の平均 96.5（18 作品すべてが 90 点以上）",
         "作品ごとに構成を選び分けている: Next.js App Router・SvelteKit・TanStack Start・Vite のほか、SwiftUI の macOS アプリも",
-        "学習アプリ: AI Primer（24 トラック 148 レッスン）、CSS Atelier（100 トラック 287 レッスン）、GLSL Atelier（54 トラック 188 レッスン）、Snippet Sprint（32 言語 665 問）",
+        "学習アプリ: AI Primer（24 トラック 148 レッスン）、CSS Atelier（106 トラック 305 レッスン）、GLSL Atelier（60 トラック 208 レッスン）、Snippet Sprint（32 言語 700 問）",
         "Three.js を使う作品は動的 import で初期バンドルから外し、常時 3D 描画でもモバイルの Lighthouse を落とさない",
       ],
       en: [
-        "20,010 tests in total; the 18 apps measured on Lighthouse average 96.5 for Performance, all 18 of them at 90 or above",
+        "20,498 tests in total; the 18 apps measured on Lighthouse average 96.5 for Performance, all 18 of them at 90 or above",
         "The stack is chosen per app — Next.js App Router, SvelteKit, TanStack Start and Vite on the web, plus a macOS app in SwiftUI",
-        "Learning apps: AI Primer (24 tracks, 148 lessons), CSS Atelier (100 tracks, 287 lessons), GLSL Atelier (54 tracks, 188 lessons) and Snippet Sprint (665 problems across 32 languages)",
+        "Learning apps: AI Primer (24 tracks, 148 lessons), CSS Atelier (106 tracks, 305 lessons), GLSL Atelier (60 tracks, 208 lessons) and Snippet Sprint (700 problems across 32 languages)",
         "Apps built on Three.js load it through dynamic imports, keeping mobile Lighthouse scores up even with continuous 3D rendering",
       ],
     },
