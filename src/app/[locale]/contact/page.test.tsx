@@ -76,6 +76,14 @@ describe("contact page metadata", () => {
     expect(jaMeta.openGraph).toMatchObject({ locale: "ja_JP" });
   });
 
+  it("names the share image, which its openGraph object would otherwise drop", async () => {
+    const meta = await generateMetadata(localeParams("ja"));
+    expect(meta.openGraph?.images).toEqual([
+      expect.objectContaining({ url: "/opengraph-image", alt: ja.meta.title }),
+    ]);
+    expect(meta.twitter?.images).toEqual(["/opengraph-image"]);
+  });
+
   it("returns nothing for an unknown locale", async () => {
     expect(await generateMetadata(localeParams("fr"))).toEqual({});
   });
