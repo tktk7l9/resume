@@ -4,10 +4,10 @@
  * Last checked 2026-12-23.
  */
 export const sideProjects = {
-  apps: 20,
-  liveApps: 19,
-  tests: "20,961",
+  apps: 19,
+  liveApps: 18,
+  tests: "21,306",
   /** Apps with a Lighthouse measurement, all of them at 90 or above for Performance. */
-  measuredApps: 18,
-  averagePerformance: "96.8",
+  measuredApps: 17,
+  averagePerformance: "96.9",
 } as const;
