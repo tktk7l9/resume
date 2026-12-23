@@ -91,16 +91,16 @@ export const projects: Project[] = [
     },
     url: "https://serviceanatomy.com/",
     summary: {
-      ja: "人気サービスを、サービス解説・UX 分析・技術構成の推定・ビジネスモデルの 4 面から公開情報をもとに読み解く日英バイリンガルの分析マガジン。記事 157 本と、2 サービスを突き合わせる比較解剖 66 本を掲載しています。記事のデータから、AI 学習への利用・情報漏えい・発表済みの値上げや規約変更の 3 つの一覧も作ります。",
-      en: "A bilingual (Japanese / English) magazine that analyses popular services from public information on four fronts: what the service does, its UX, its likely technology stack and its business model. It carries 157 articles plus 66 head-to-head comparisons. The same data feeds three lists: whether each service trains AI on your content, data leaks, and announced price and terms changes.",
+      ja: "人気サービスを、サービス解説・UX 分析・技術構成の推定・ビジネスモデルの 4 面から公開情報をもとに読み解く日英バイリンガルの分析マガジン。記事 163 本と、2 サービスを突き合わせる比較解剖 71 本を掲載しています。記事のデータから、AI 学習への利用・情報漏えい・発表済みの値上げや規約変更の 3 つの一覧も作ります。",
+      en: "A bilingual (Japanese / English) magazine that analyses popular services from public information on four fronts: what the service does, its UX, its likely technology stack and its business model. It carries 163 articles plus 71 head-to-head comparisons. The same data feeds three lists: whether each service trains AI on your content, data leaks, and announced price and terms changes.",
     },
     highlights: {
       ja: [
-        "Next.js から Astro 7 へ移行し、React の JavaScript をブラウザに送らない静的サイトに（sitemap 3,444 URL）。ホームの転送量は 206KB から 51KB になり、本文は全ページで移行前と一致することを機械的に確認",
+        "Next.js から Astro 7 へ移行し、React の JavaScript をブラウザに送らない静的サイトに（sitemap 3,510 URL）。ホームの転送量は 206KB から 51KB になり、本文は全ページで移行前と一致することを機械的に確認",
         "日英の項目一致や、確度「確認済み」の技術に一次情報 URL を必須とするなど、全記事の整合性をテストで CI 強制",
       ],
       en: [
-        "Migrated from Next.js to Astro 7 as a static site that ships no React JavaScript (3,444 URLs in the sitemap): the home page went from 206 KB to 51 KB transferred, and a script confirmed that every page body matches the old build",
+        "Migrated from Next.js to Astro 7 as a static site that ships no React JavaScript (3,510 URLs in the sitemap): the home page went from 206 KB to 51 KB transferred, and a script confirmed that every page body matches the old build",
         "Tests enforced in CI keep every article consistent — matching language-neutral fields across Japanese and English, and a primary-source URL for every technology marked as confirmed",
       ],
     },

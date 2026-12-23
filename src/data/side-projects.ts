@@ -6,7 +6,7 @@
 export const sideProjects = {
   apps: 19,
   liveApps: 18,
-  tests: "21,306",
+  tests: "21,461",
   /** Apps with a Lighthouse measurement, all of them at 90 or above for Performance. */
   measuredApps: 17,
   averagePerformance: "96.9",
