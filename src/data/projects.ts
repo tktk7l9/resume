@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { sideProjects } from "@/data/side-projects";
 import type { Localized } from "@/i18n/config";
 
 export type ProjectLink = {
@@ -18,7 +19,7 @@ export type Project = {
 
 // Figures come from public sources only: the portal's header totals, each
 // public repository's README / content on origin/main, and the live sites.
-// Last checked 2026-12-22 (each repository's origin/main, the live sitemaps and the portal's
+// Last checked 2026-12-23 (each repository's origin/main, the live sitemaps and the portal's
 // header totals on that day).
 export const projects: Project[] = [
   {
@@ -28,20 +29,20 @@ export const projects: Project[] = [
     },
     url: profile.portfolioUrl,
     summary: {
-      ja: "業務外で続けている個人開発 20 作品（うち公開中 19）を一覧にしたポートフォリオ。作品ごとに Lighthouse・テストカバレッジ・依存パッケージの脆弱性・シークレット検出の計測値を載せ、ヘッダーで自動集計しています。各アプリの設計・技術選定・更新内容は開発ブログに書いています。",
-      en: "A portfolio of the 20 side projects I keep running outside client work (19 of them live). Each entry carries its measured Lighthouse scores, test coverage, dependency vulnerabilities and secret-scan results, and the header totals them automatically. A development blog covers the design, technology choices and updates behind each app.",
+      ja: `業務外で続けている個人開発 ${sideProjects.apps} 作品（うち公開中 ${sideProjects.liveApps}）を一覧にしたポートフォリオ。作品ごとに Lighthouse・テストカバレッジ・依存パッケージの脆弱性・シークレット検出の計測値を載せ、ヘッダーで自動集計しています。各アプリの設計・技術選定・更新内容は開発ブログに書いています。`,
+      en: `A portfolio of the ${sideProjects.apps} side projects I keep running outside client work (${sideProjects.liveApps} of them live). Each entry carries its measured Lighthouse scores, test coverage, dependency vulnerabilities and secret-scan results, and the header totals them automatically. A development blog covers the design, technology choices and updates behind each app.`,
     },
     highlights: {
       ja: [
-        "テスト総数 20,481 件。Lighthouse Performance は計測した 18 作品の平均 96.8（18 作品すべてが 90 点以上）",
+        `テスト総数 ${sideProjects.tests} 件。Lighthouse Performance は計測した ${sideProjects.measuredApps} 作品の平均 ${sideProjects.averagePerformance}（${sideProjects.measuredApps} 作品すべてが 90 点以上）`,
         "作品ごとに構成を選び分けている: Next.js App Router・Astro・SvelteKit・TanStack Start・Vite のほか、SwiftUI の macOS アプリも",
-        "学習アプリ: AI Primer（24 トラック 148 レッスン）、CSS Atelier（106 トラック 305 レッスン）、GLSL Atelier（60 トラック 208 レッスン）、Snippet Sprint（32 言語 700 問）",
+        "学習アプリ: AI Primer（24 トラック 149 レッスン）、CSS Atelier（106 トラック 305 レッスン）、GLSL Atelier（60 トラック 208 レッスン）、Snippet Sprint（32 言語 700 問）",
         "Three.js を使う作品は動的 import で初期バンドルから外し、常時 3D 描画でもモバイルの Lighthouse を落とさない",
       ],
       en: [
-        "20,481 tests in total; the 18 apps measured on Lighthouse average 96.8 for Performance, all 18 of them at 90 or above",
+        `${sideProjects.tests} tests in total; the ${sideProjects.measuredApps} apps measured on Lighthouse average ${sideProjects.averagePerformance} for Performance, all ${sideProjects.measuredApps} of them at 90 or above`,
         "The stack is chosen per app — Next.js App Router, Astro, SvelteKit, TanStack Start and Vite on the web, plus a macOS app in SwiftUI",
-        "Learning apps: AI Primer (24 tracks, 148 lessons), CSS Atelier (106 tracks, 305 lessons), GLSL Atelier (60 tracks, 208 lessons) and Snippet Sprint (700 problems across 32 languages)",
+        "Learning apps: AI Primer (24 tracks, 149 lessons), CSS Atelier (106 tracks, 305 lessons), GLSL Atelier (60 tracks, 208 lessons) and Snippet Sprint (700 problems across 32 languages)",
         "Apps built on Three.js load it through dynamic imports, keeping mobile Lighthouse scores up even with continuous 3D rendering",
       ],
     },
@@ -90,16 +91,16 @@ export const projects: Project[] = [
     },
     url: "https://serviceanatomy.com/",
     summary: {
-      ja: "人気サービスを、サービス解説・UX 分析・技術構成の推定・ビジネスモデルの 4 面から公開情報をもとに読み解く日英バイリンガルの分析マガジン。記事 143 本と、2 サービスを突き合わせる比較解剖 60 本を掲載しています。",
-      en: "A bilingual (Japanese / English) magazine that analyses popular services from public information on four fronts: what the service does, its UX, its likely technology stack and its business model. It carries 143 articles plus 60 head-to-head comparisons.",
+      ja: "人気サービスを、サービス解説・UX 分析・技術構成の推定・ビジネスモデルの 4 面から公開情報をもとに読み解く日英バイリンガルの分析マガジン。記事 144 本と、2 サービスを突き合わせる比較解剖 64 本を掲載しています。",
+      en: "A bilingual (Japanese / English) magazine that analyses popular services from public information on four fronts: what the service does, its UX, its likely technology stack and its business model. It carries 144 articles plus 64 head-to-head comparisons.",
     },
     highlights: {
       ja: [
-        "Next.js から Astro 7 へ移行し、React の JavaScript をブラウザに送らない静的サイトに（sitemap 3,274 URL）。ホームの転送量は 206KB から 51KB になり、本文は全ページで移行前と一致することを機械的に確認",
+        "Next.js から Astro 7 へ移行し、React の JavaScript をブラウザに送らない静的サイトに（sitemap 3,286 URL）。ホームの転送量は 206KB から 51KB になり、本文は全ページで移行前と一致することを機械的に確認",
         "日英の項目一致や、確度「確認済み」の技術に一次情報 URL を必須とするなど、全記事の整合性をテストで CI 強制",
       ],
       en: [
-        "Migrated from Next.js to Astro 7 as a static site that ships no React JavaScript (3,274 URLs in the sitemap): the home page went from 206 KB to 51 KB transferred, and a script confirmed that every page body matches the old build",
+        "Migrated from Next.js to Astro 7 as a static site that ships no React JavaScript (3,286 URLs in the sitemap): the home page went from 206 KB to 51 KB transferred, and a script confirmed that every page body matches the old build",
         "Tests enforced in CI keep every article consistent — matching language-neutral fields across Japanese and English, and a primary-source URL for every technology marked as confirmed",
       ],
     },
